@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Master</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">Quiz Master</div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          🌙 Dark mode
+        </button>
+      </header>
+
+      <main class="app-main">
+        <section id="homeScreen" class="screen active" aria-label="Home screen">
+          <div class="hero-card card">
+            <p class="eyebrow">Challenge yourself</p>
+            <h1>Quiz Master</h1>
+            <p class="subtitle">
+              Test your knowledge with a fast, fun, and engaging quiz experience.
+            </p>
+
+            <div class="controls-grid">
+              <label class="field" for="categorySelect">
+                <span>Category</span>
+                <select id="categorySelect">
+                  <option value="">Select a category</option>
+                  <option value="General Knowledge">General Knowledge</option>
+                  <option value="Science">Science</option>
+                  <option value="Technology">Technology</option>
+                  <option value="History">History</option>
+                  <option value="Geography">Geography</option>
+                  <option value="Sports">Sports</option>
+                </select>
+              </label>
+
+              <label class="field" for="difficultySelect">
+                <span>Difficulty</span>
+                <select id="difficultySelect">
+                  <option value="">Select difficulty</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </label>
+
+              <label class="field" for="questionCountSelect">
+                <span>Question count</span>
+                <select id="questionCountSelect">
+                  <option value="">Select questions</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="home-actions">
+              <button id="startQuizBtn" class="primary-btn" type="button">Start Quiz</button>
+              <p id="homeError" class="form-message" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <aside class="stats-panel card">
+            <h2>Your Stats</h2>
+            <div class="stats-list">
+              <div class="stat-item">
+                <span>Best score</span>
+                <strong id="bestScoreValue">0</strong>
+              </div>
+              <div class="stat-item">
+                <span>Highest %</span>
+                <strong id="bestPercentValue">0%</strong>
+              </div>
+              <div class="stat-item">
+                <span>Quizzes completed</span>
+                <strong id="quizzesCompletedValue">0</strong>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section id="quizScreen" class="screen" aria-live="polite">
+          <div class="card quiz-card">
+            <div class="quiz-header">
+              <span id="progressBadge" class="badge">Question 1 of 1</span>
+              <div class="timer-wrap">
+                <span class="timer-label">Time</span>
+                <span id="timerValue">15s</span>
+              </div>
+            </div>
+
+            <div class="progress-track" aria-label="Quiz progress">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <h2 id="questionText">Question text</h2>
+
+            <div id="answerList" class="answer-list" role="list"></div>
+
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+
+            <div class="quiz-actions">
+              <button id="nextQuestionBtn" class="primary-btn" type="button" disabled>Next Question</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultsScreen" class="screen">
+          <div class="card results-card">
+            <div class="results-badge">Quiz Completed!</div>
+            <h2 id="resultsTitle">Quiz Completed!</h2>
+
+            <div class="score-circle">
+              <span id="finalPercentage">0%</span>
+            </div>
+
+            <div class="results-grid">
+              <div class="result-box">
+                <span>Correct</span>
+                <strong id="correctAnswersValue">0</strong>
+              </div>
+              <div class="result-box">
+                <span>Incorrect</span>
+                <strong id="incorrectAnswersValue">0</strong>
+              </div>
+              <div class="result-box">
+                <span>Total</span>
+                <strong id="totalQuestionsValue">0</strong>
+              </div>
+              <div class="result-box">
+                <span>Time</span>
+                <strong id="timeTakenValue">0s</strong>
+              </div>
+            </div>
+
+            <p id="performanceMessage" class="performance-message">Good job!</p>
+
+            <div class="results-actions">
+              <button id="playAgainBtn" class="primary-btn" type="button">Play Again</button>
+              <button id="backHomeBtn" class="secondary-btn" type="button">Back to Home</button>
+              <button id="reviewAnswersBtn" class="secondary-btn" type="button">Review Answers</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="reviewScreen" class="screen">
+          <div class="card review-card">
+            <div class="review-header">
+              <h2>Review Answers</h2>
+            </div>
+
+            <div id="reviewList" class="review-list"></div>
+
+            <div class="review-footer">
+              <button id="reviewBackHomeBtn" class="primary-btn" type="button">Back to Home</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
